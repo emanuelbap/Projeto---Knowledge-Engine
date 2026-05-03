@@ -1,0 +1,47 @@
+EXEMPLOS DE QUERIES
+
+=== QUERY 1 - ALUNOS APROVADOS ===
+
+?- aprovado(Id), aluno(Id, _, _, _, _, NotaFinal, _), 
+   write(Id), write(' - '), write(NotaFinal), nl, fail.
+?- true.
+
+Descrição: Lista todos os alunos aprovados com suas notas finais.
+
+
+=== QUERY 2 - ALUNOS DEDICADOS MAS REPROVADOS ===
+
+?- estudioso(Id), frequente(Id), reprovado(Id), 
+   aluno(Id, Horas, Frequencia, _, NotaAnterior, NotaFinal, _),
+   write('ID: '), write(Id), write(' | '),
+   write('Horas: '), write(Horas), write(' | '),
+   write('Freq: '), write(Frequencia), write('% | '),
+   write('Nota Anterior: '), write(NotaAnterior), write(' | '),
+   write('Nota Final: '), write(NotaFinal), nl,
+   fail.
+?- true.
+
+Descrição: Encontra alunos que estudam bastante (>= 15h), têm boa frequência (>= 80%), mas não foram aprovados.
+
+
+=== QUERY 3A - RANKING DE ALUNOS ===
+
+?- ranking_alunos_por_nota(Tabela), 
+   forall(member(Nota-Id, Tabela), 
+          (write(Id), write(' -> '), write(Nota), nl)).
+
+Descrição: Mostra ranking de alunos ordenado por nota (maior para menor).
+
+
+=== QUERY 3B - APROVAÇÃO POR EDUCAÇÃO DOS PAIS ===
+
+?- findall(Edu, aluno(_, _, _, Edu, _, _, _), AllEdu),
+   list_to_set(AllEdu, Educacoes),
+   forall(member(Edu, Educacoes),
+          (findall(Id, (aluno(Id, _, _, Edu, _, _, yes)), Aprovados),
+           length(Aprovados, Total),
+           write('Educacao: '), write(Edu), 
+           write(' -> Aprovados: '), write(Total), nl)).
+
+Descrição: Conta quantos alunos foram aprovados em cada nível de educação dos pais.
+
