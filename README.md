@@ -190,6 +190,28 @@ Output: aluno(STU0001, 25, 63.8, bachelor, 41, 67, yes).
 - Aritmética e comparações
 - Manipulação de listas
 
+## Como a Lógica de Primeira Ordem foi Aplicada
+
+A base fundamenta-se em Lógica de Primeira Ordem através de:
+
+1. **Predicados como Relações**: Cada predicado represent uma relação. Por exemplo, aluno(Id, Horas, Freq, Edu, NotaAnt, NotaFinal, Passou) define uma relação entre 7 argumentos.
+
+2. **Quantificadores Implícitos**: 
+   - Uma query como "?- aprovado(Id)" é equivalente a "existe um Id tal que aprovado(Id) é verdadeiro".
+   - O backtracking do Prolog efetivamente itera sobre todas as soluções (quantificação universal implícita).
+
+3. **Composição de Predicados**: As queries combinam múltiplos predicados usando operadores lógicos:
+   - "?- estudioso(Id), frequente(Id), reprovado(Id)" é a conjunção: estudioso(Id) ∧ frequente(Id) ∧ reprovado(Id)
+   - Esta consulta busca solutions que satisfazem todas as três condições simultaneamente.
+
+4. **Definições Recursivas e Dedutivas**: Os predicados auxiliares em consultas.pl definem regras dedutivas:
+   - "estudioso(Id) :- aluno(Id, Horas, _, _, _, _, _), Horas >= 15."
+   - Isto define: um aluno é estudioso se suas horas de estudo são maiores ou iguais a 15.
+
+5. **Agregações com Existenciais**: O operador ^ (existencial) em "setof(Nota-Id, Horas^Freq^Edu^NotaAnt^Passou^aluno(...), Lista)" indica variáveis que não são chaves da agregação:
+   - Isto é equivalente a ∃Horas,Freq,Edu,NotaAnt,Passou: aluno(Id, Horas, Freq, Edu, NotaAnt, Nota, Passou)
+   - O resultado agrupa por Nota e Id, ignorando as demais variáveis.
+
 ## Validação
 
 A base foi validada através de:
